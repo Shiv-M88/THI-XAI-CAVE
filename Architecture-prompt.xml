@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prompt project="THI-XAI-CAVE"
+               description="Stage-by-stage implementation according to the requirements">
+
+  <phase name="Handoff and manual testing">
+
+    <stage number="1">
+      <prompt>Read this plan.</prompt>
+      <goal>Follow the given plan from handoff file.</goal>
+      <actions>
+        <action>Read HANDOFF.md from another LLM capturing project state, environment, and how to run.</action>
+      </actions>
+      <files><file status="created">HANDOFF.md</file></files>
+    </stage>
+
+    <stage number="2">
+      <prompt> Prep to manually test the XAI condition in Unity </prompt>
+      <goal> Step-by-step playtesting the XAI scenario.</goal>
+      <actions>
+        <action> Wait for Me to open Main.unity,to press Play,to press 2 for XAI, to see what each eHMI shows.</action>
+      </actions>
+    </stage>
+
+  </phase>
+
+  <phase name="Detection and scenarios">
+
+    <stage number="3">
+      <prompt>The pedestrian to be detected a bit earlier before entering the Zebra line (at the curb or edge of the road)- curretntly pedestrianhas to stand azt the endge of the zebra line to be seen by the car.</prompt>
+      <goal>Car start yielding as soon as the pedestrian is detected.</goal>
+      <actions>
+        <action>Increase the yielding zone.</action>
+      </actions>
+    </stage>
+
+    <stage number="4">
+      <prompt>For both Baseline and XAI, add a third-person (camera) version.</prompt>
+      <goal>Add a follow camera third-person view as a selectable variant.</goal>
+      <actions>
+        <action>Add a second camera for the third person.</action>
+        <action> Follow cam behind the pedestrian (Shoulder view + Top view).</action>
+        <action>Keys 3, 4 to navigate to third person in the Game mode</action>
+      </actions>
+    </stage>
+
+    <stage number="5">
+      <prompt>MAnual testing in for the scenario in unity</prompt>
+      <goal>Fix the missing scenario references if exist.</goal>
+      <actions>
+        <action> Wait for my feedback after testing</action>
+      </actions>
+    </stage>
+
+    <stage number="6">
+      <prompt>Add a simple mesh for the third person pedestrian avatar.</prompt>
+      <goal>Show a (body) for the pedestrian in third person.</goal>
+      <actions>
+        <action>Add a capsule + head + nose with simple meshes, shown only in third person, no collider.</action>
+      </actions>
+    </stage>
+
+  </phase>
+
+  <phase name="Safety and yielding">
+
+    <stage number="7">
+      <prompt>The car must not resume immediately: it can only resume once the pedestrian has fully passed the zebra. If they step back onto the zebra it must not resume. It cannot pass the zebra if even an inch of the pedestrian is on it.</prompt>
+      <goal>Add a hard safety rule around the crossing.</goal>
+      <actions>
+        <action>Check is the body is still in the zebra line radius, also force braking while any object is on the road.</action>
+      </actions>
+    </stage>
+
+  </phase>
+
+  <phase name="Yield revocation and warning light ">
+
+    <stage number="8">
+      <prompt>Detailed workflow: (1) Yield Revocation - after a full stop, if the pedestrian doesn't cross, wait 8s, show a warning, wait 2s, transmit a nudge and creep forward. (2) Speed Abstraction - broadcast current/approach color speed bar for a bumper gauge. Keep kinematics identical in both conditions..</prompt>
+      <goal>Solve the courtesy trap and add a driving symbol (pictogram).</goal>
+      <actions>
+        <action>Point out the detailed workflow.</action>
+      </actions>
+      <files/>
+    </stage>
+
+    <stage number="9">
+      <prompt>Access the relevant cs files in Assets/Scripts.</prompt>
+      <goal>Implement the revocation and speed pictogram.</goal>
+      <actions>
+        <action>Add the brake-and-wait yield rule.</action>
+        <action>Add new eHMI: revocation warning light and speed gauge.</action>
+      </actions>
+    </stage>
+  </phase>
+
+  <phase name="eHMI visuals">
+
+    <stage number="10">
+      <prompt>Instead of a text driven HUD, use symbols shown in an animated way on the bumper: a human dummy when detected/braking, an animated walking human while waiting. Symbols and animation are more universally understood.</prompt>
+      <goal>Replace the text panel with a language-neutral animated pictogram.</goal>
+      <actions>
+        <action>Create standing and walking human built from UI shapes.</action>
+      </actions>
+    </stage>
+
+
+    <stage number="11">
+      <prompt>HUD information (scenario/condition) on the game screen.</prompt>
+      <goal>Make the on-screen condition/trial label (font size 30).</goal>
+      <actions>
+        <action>Add the HUD scenario/condition label with font size 30.</action>
+      </actions>
+    </stage>
+
+  </phase>
+
+  <phase name="Vehicle model integration">
+
+    <stage number="12">
+      <prompt>Replace the car in the scene with the low-poly Tesla (Cybertruck) in the Models folder.</prompt>
+      <goal>Swap the greybox car for the imported model.</goal>
+      <actions>
+        <action> Take the Tesla CyberTrcuk model from Assets/Models/Cybertruck.fbx and replcae it with the greybox car.</action>
+        <action> Apply the tranforms I entred in the inspector: Position (0,0,0), Rotation (-90,-90,90), Scale (192,192,192) do not use an auto fit</action>
+      </actions>
+    </stage>
+
+  </phase>
+
+</prompt>

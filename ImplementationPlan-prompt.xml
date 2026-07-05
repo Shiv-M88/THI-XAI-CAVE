@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session project="THI-XAI-CAVE" date-started="2026-07-04">
+
+  <prompt index="1" type="implementation-plan">
+    <summary>
+      Provided a complete one-day implementation plan for an XR
+      test scenario on explainable automated driving.
+    </summary>
+    <details>
+      <study-design>
+        <independent-variable>Baseline (kinematics only) vs. XAI (multi-layer eHMI)</independent-variable>
+        <dependent-variables>take into account for pedestrian; crossing-initiation time,hesitation time,crossing
+          duration, pedestrian-vehicle distance, 1-7 trust rating</dependent-variables>
+      </study-design>
+      <requirements>
+        <item>Pedestrian navigation using WASD for desktop mode simulation</item>
+        <item>Vehicle state: Cruising, PedestrianDetected, Yielding, Stopped, Resuming</item>
+        <item>Radius based pedestrian detection by the Automated Vehicle</item>
+        <item>eHMI modalities: audio cue, bumper symbol, light band (Cyan), perception ring, warning light (Amber), speed bar (shrinks when the car slows down)</item>
+        <item>Swtiching the scenarios with keyboard control (1/2/R/Esc) and final trust feedback question</item>
+      </requirements>
+    </details>
+    <outcome>Full project implemented</outcome>
+  </prompt>
+
+  <prompt index="2" type="handoff-request">
+    <summary>
+     a handoff document written for another LLM model.
+    </summary>
+    <word-gist>"Manual game test in unity" / "Create a file consist of all implmentations for another LLM model"</word-gist>
+    <outcome>HANDOFF.md.</outcome>
+  </prompt>
+</session>
